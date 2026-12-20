@@ -1,7 +1,8 @@
-# ChEC-seq Pipeline
+# ChEC-seq Pipeline (Shared Lab BigWig Template)
 
-A Snakemake pipeline that processes CheC-seq fastqs through alignment, peak
-calling, bedgraph/summary generation, and QC — for hg38 and mm10 genomes.
+The shared lab Snakemake pipeline template that processes ChEC-seq FASTQs
+through alignment, peak calling, bigWig/bedGraph/summary generation, and QC —
+for hg38 and mm10 genomes.
 
 All dependencies (bowtie2, samtools, bedtools, cutadapt, macs3, deeptools,
 and the Python packages used by the QC/analysis scripts) are pinned in a
@@ -128,7 +129,7 @@ Results land in `results/motifs/`:
     just below a strong co-factor, with `holdout_logp` far below -3.0 means
     the sample looks right. Motifs above -3.0 are shown but labelled
     **BELOW hold-out threshold**: treat them as noise. Details, the statistics
-    and the settings are on the [pystreme motif discovery](../general/pystreme_motif.md) page.
+    and the settings are on the [pystreme motif discovery](../tools/pystreme.md) page.
 
 If your run folder is owned by someone else (so you can't write into it),
 make your own folder with symlinks to their `fastqs/` and `cleaned_peaks/`,
@@ -153,5 +154,3 @@ copy in the template files, and run `motifs_all` there.
 - **2026-09-10:** Added opt-in motif discovery (`motifs_all`, pystreme on
   GPU) and the `profiles/lsf` run command. The pre-change template is backed up at
   `Unsorted_processed/checseq_pipeline_template_backup_20260910_pre-pystreme.zip`.
-  [Homer](../general/homer_motif.md) is still available for known-motif
-  enrichment outside the pipeline.

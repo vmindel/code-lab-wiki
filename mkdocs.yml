@@ -1,5 +1,5 @@
-site_name: Code & Lab Wiki
-site_description: Bioinformatics analyses, pipelines, and lab notes.
+site_name: Bioinformatics Wiki
+site_description: Bioinformatics pipelines, Python + pymisha tools, and deep learning workflows.
 site_author: vmindel
 site_url: https://vmindel.github.io/code-lab-wiki/
 
@@ -68,44 +68,33 @@ extra_javascript:
 
 nav:
   - Home: index.md
-  - Bioinformatics:
-      - bioinformatics/index.md
-      - General:
-          - bioinformatics/general/index.md
-          - Download Sequencing Data: bioinformatics/general/download_sequencing.md
-          - Get Index Sequences: bioinformatics/general/get_barcodes.md
-          - Get UDI Barcodes for a Plate: bioinformatics/general/get_barcodes_stubby.md
-          - Demultiplexing (bcl2fastq): bioinformatics/general/demultiplexing.md
-          - File Formats: bioinformatics/general/formats.md
-          - Submitting Data to GEO: bioinformatics/general/sra_submission.md
-          - Motif Finding (Homer): bioinformatics/general/homer_motif.md
-          - Motif Discovery (pystreme, GPU): bioinformatics/general/pystreme_motif.md
-          - ChEC-seq V-plots: bioinformatics/general/chec_vplots.md
-          - Local LLM + OpenCode (WEXAC): bioinformatics/general/local_llm_opencode.md
-          - Useful Code Snippets:
-              - bioinformatics/general/code_snippets/index.md
-              - Consensus Peaks + Signal (R): bioinformatics/general/code_snippets/r_consensus_peaks_signal.md
-              - Averaging Per Nucleotide Cut Bedgraphs (R): bioinformatics/general/code_snippets/r_average_pernuc_bedgraphs.md
-              - Signal Matrix Around Motif Sites (R): bioinformatics/general/code_snippets/r_signal_matrix_around_motifs.md
-              - Tiling Peaks into Fixed-Width Windows (R): bioinformatics/general/code_snippets/tiling_the_peaks.md
-              - Elbow-Point Threshold for Peak Subsetting (R): bioinformatics/general/code_snippets/r_elbow_peak_threshold.md
-      - Mammalian:
-          - bioinformatics/mammalian/index.md
-          - CheC-seq Pipeline: bioinformatics/mammalian/chec_pipeline.md
-          - Peak Calling (MACS3): bioinformatics/mammalian/peak_calling_macs3.md
-          - CREs Data (SCREEN): bioinformatics/mammalian/cres_screen.md
-      - Yeast:
-          - bioinformatics/yeast/index.md
-          - ChEC-seq: bioinformatics/yeast/chec_seq.md
-          - Peak Calling (Homer): bioinformatics/yeast/peak_calling_homer.md
-      - Deep Learning:
-          - bioinformatics/deep_learning/index.md
-          - Cherimoya (WEXAC): bioinformatics/deep_learning/cherimoya.md
-          - Cherimoya from Raw BAMs: bioinformatics/deep_learning/cherimoya_raw_bams.md
-          - Fi-NeMo (Motif Hit-Calling): bioinformatics/deep_learning/finemo.md
-  - Lab:
-      - lab/index.md
-      - General:
-          - SPRI Chart: lab/general/SPRI.md
-          - Ladder: lab/general/ladder.md
-      - Sequencing Pool Prep: lab/sequencing-pool.md
+  - Sequencing:
+      - sequencing/index.md
+      - Download Sequencing Data: sequencing/download_sequencing.md
+      - Get Index Sequences (Enrichment): sequencing/get_barcodes.md
+      - Get UDI Barcodes for a Plate: sequencing/get_barcodes_stubby.md
+      - Demultiplexing (Illumina bcl2fastq): sequencing/demultiplexing.md
+      - Demultiplexing (AVITI bases2fastq): sequencing/demultiplexing_aviti.md
+  - Pipelines:
+      - pipelines/index.md
+      - ChEC-seq Misha Pipeline: pipelines/checseq_misha.md
+      - ChEC-seq Pipeline (Shared Lab, BigWig): pipelines/chec_pipeline.md
+  - Tools:
+      - tools/index.md
+      - Misha DB & Browser:
+          - pymisha & WEXAC Basics: tools/pymisha_wexac.md
+          - mishactl (Audit, QC, Ingest): tools/mishactl.md
+          - mishadb-browser (Genome Browser): tools/mishadb_browser.md
+      - Motifs & Fragments:
+          - mishamotifs (CPU Discovery & Enrichment): tools/mishamotifs.md
+          - moodspy (PWM Scanning): tools/moodspy.md
+          - pystreme (GPU Discovery): tools/pystreme.md
+          - pyvplot (Fragment Geometry & V-Plots): tools/pyvplot.md
+      - Plotting:
+          - pygenomic_tracks (Browser Figures): tools/pygenomic_tracks.md
+          - pyenrichedheatmap (Heatmaps & Metaplots): tools/pyenrichedheatmap.md
+          - plotnine_extensions (ggplot2 Extensions): tools/plotnine_extensions.md
+  - Deep Learning:
+      - deep_learning/index.md
+      - Cherimoya from BAMs (WEXAC): deep_learning/cherimoya.md
+      - pymisha_nn (Models as Virtual Tracks): deep_learning/pymisha_nn.md

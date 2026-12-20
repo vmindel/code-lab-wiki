@@ -1,24 +1,61 @@
-# Motif Discovery with pystreme (GPU)
+# `pystreme` — GPU De Novo Motif Discovery
 
-pystreme is the lab's de novo motif finder. It works the way
-[STREME](https://meme-suite.org/meme/doc/streme.html) does (seed words,
-PWM refinement, a significance test on held-out sequences, erase the sites,
-one motif per round), but it runs batched on a GPU and is called from
-Python.
+`pystreme` is a GPU-batched Python reimplementation of
+[STREME](https://meme-suite.org/meme/doc/streme.html) (seed words, PWM
+refinement, hold-out significance test, site erasing, plus central-enrichment
+statistics and [`moodspy`](moodspy.md)-backed site scanning).
 
-In the [mammalian ChEC-seq pipeline](../mammalian/chec_pipeline.md) it is the
+- **Full documentation:** [vmindel.github.io/pystreme](https://vmindel.github.io/pystreme/)
+- **GitHub:** [vmindel/pystreme](https://github.com/vmindel/pystreme)
+
+!!! tip "When to use `pystreme` vs. `mishamotifs`"
+    - Use **`pystreme`** inside the [shared lab BigWig ChEC-seq pipeline](../pipelines/chec_pipeline.md)
+      (`motifs_all` on `short-gpu`) or for standalone FASTA + BED runs on GPU.
+    - For `pymisha` workflows and CPU-only WEXAC `short` runs (including
+      [`checseq_misha_pipeline`](../pipelines/checseq_misha.md)), use
+      [**`mishamotifs`**](mishamotifs.md).
+
+## Standalone Python Quick Start
+
+Install PyTorch for CUDA ≤ 12.6 (`cu126` on WEXAC), then:
+
+```bash
+pip install "pystreme[io,tables,plot,sites] @ git+https://github.com/vmindel/pystreme"
+```
+
+Run on a WEXAC GPU node (`short-gpu`):
+
+```python
+from pystreme import MotifDiscovery, summary, annotate, plot
+
+disc = MotifDiscovery.from_bed("peaks.narrowPeak", "/path/to/genome.fa", size=200, device="cuda", seed=0)
+motifs = disc.fit(n_motifs=10, verbose=True)
+
+summary(motifs)                                             # holdout_logp, decoy_central_logp, etc.
+ann = annotate(motifs, "/path/to/H12CORE_meme_format.meme") # closest known motifs
+plot.report(motifs, annotation=ann)                         # logos + summit-offset histograms
+disc.to_bed(motifs, "sites.bed")                            # exact moodspy sites (p < 1e-4)
+disc.to_meme(motifs, "motifs.meme")
+```
+
+Peaks should be summit-centered (`size=200` uses the narrowPeak summit, or the
+interval midpoint for plain BED). The genome FASTA must have a `.fai` index.
+
+---
+
+## Shared Lab Pipeline QC (`motifs_all`)
+
+In the [shared lab ChEC-seq pipeline](../pipelines/chec_pipeline.md) it is the
 **fast QC** step: a few minutes after peak calling, you see which motifs drive
-each sample. This page explains what that step does, how to read its output,
-and what the numbers mean.
+each sample.
 
 !!! info "Status"
-    pystreme is under active development. The pipeline uses a fixed,
-    pinned version (commit `ec2950d`, installed in
-    `/home/labs/barkailab/LAB/envs/pystreme`), so results don't change
-    under you when the code does. Every result folder records the commit
+    The shared lab pipeline uses a fixed, pinned version (commit `ec2950d`,
+    installed in `/home/labs/barkailab/LAB/envs/pystreme`), so results don't
+    change under you when the code does. Every result folder records the commit
     that produced it in `{id}.provenance.tsv`.
 
-## Running it
+### Running it in the pipeline
 
 From a pipeline run folder, with `snakemake_runner` active:
 
@@ -27,7 +64,7 @@ snakemake motifs_all --profile profiles/lsf
 ```
 
 It runs as one LSF job per sample on `short-gpu`, up to 10 at a time. See
-[the pipeline page](../mammalian/chec_pipeline.md#4-motif-discovery-fast-qc-gpu)
+[the pipeline page](../pipelines/chec_pipeline.md#4-motif-discovery-fast-qc-gpu)
 for the output files.
 
 ## What the step does
@@ -52,7 +89,7 @@ for the output files.
 | Setting (config) | Value | Why |
 | --- | --- | --- |
 | `motif_top_peaks` | 1000 | Enough sites for strong motifs, quick enough for QC |
-| `motif_width` | 200 | Standard TF window; matches the [Homer](homer_motif.md) `-size 200` convention |
+| `motif_width` | 200 | Standard TF window centered on peak summit |
 | `n_motifs` | 10 | Report length |
 | `patience` | 10 | Keeps searching through weak rounds so the report can reach 10 |
 
@@ -111,9 +148,3 @@ Suite 5.5.0 using mouse SP1 ChIP-seq peaks (mm10, 200 bp windows):
 The central-enrichment test separates the bound factor from co-factors:
 on SP1 peaks the GC-box is far more central (central log p ≈ -370) than
 the NF-Y (≈ -130) or AP-1 (≈ -26) sites.
-
-!!! note "Versus Homer"
-    [Homer](homer_motif.md) is still the tool for **known-motif enrichment**
-    against a curated database with a GC-matched genomic background. For
-    de novo discovery inside the pipeline, pystreme is faster and gives
-    hold-out and central-enrichment statistics per motif.

@@ -1,17 +1,15 @@
 # code-lab-wiki
 
-Public wiki of bioinformatics analyses, pipelines, scripts, and lab notes.
+Public bioinformatics wiki of sequencing workflows, ChEC-seq pipelines, Python + `pymisha` tools, and deep-learning notes.
 Source for [vmindel.github.io/code-lab-wiki](https://vmindel.github.io/code-lab-wiki/).
 
 Built with [MkDocs](https://www.mkdocs.org/) + [Material](https://squidfunk.github.io/mkdocs-material/) and deployed to GitHub Pages via Actions.
 
 ## Add a page
 
-1. Create a Markdown file under `docs/`, e.g. `docs/bioinformatics/star-rnaseq.md`.
-2. Optionally add it to the `nav:` block in `mkdocs.yml` (otherwise MkDocs picks it up automatically if `nav` is removed).
+1. Create a Markdown file under `docs/` (`sequencing/`, `pipelines/`, `tools/`, or `deep_learning/`).
+2. Register it in the `nav:` block in `mkdocs.yml` and link it from that section's `index.md`.
 3. Commit and push to `main` — GitHub Actions rebuilds and republishes the site.
-
-For the rendering features available (callouts, tabs, code blocks, tables), see `docs/bioinformatics/index.md` as a template.
 
 ## Preview locally
 
