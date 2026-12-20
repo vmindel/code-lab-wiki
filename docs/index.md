@@ -5,12 +5,41 @@ chromatin / ChEC-seq genomics on the WEXAC LSF cluster.
 
 ## Workflow Map
 
-| Stage | What happens | Section |
-| --- | --- | --- |
-| **1. Sequencing & Demux** | Download runs from NovaSeq, pull enrichment or xGen UDI plate barcodes, demultiplex (Illumina `bcl2fastq` / AVITI) | [Sequencing](sequencing/index.md) |
-| **2. ChEC-seq Processing** | Align, call peaks, build linked Misha track DBs (or legacy BigWig tracks), run QC & motif discovery | [Pipelines](pipelines/index.md) |
-| **3. Misha DB, Motifs & Plotting** | Audit/ingest/browse Misha DBs, scan & discover motifs, compute fragment V-plots, build browser tracks & heatmaps | [Tools](tools/index.md) |
-| **4. Deep Learning** | Train sequence-to-function models (Cherimoya) from BAMs and serve PyTorch CNNs live as `pymisha` virtual tracks | [Deep Learning](deep_learning/index.md) |
+<div class="grid cards" markdown>
+
+-   :material-dna:{ .lg .middle } **1. Sequencing & Demux**
+
+    ---
+
+    Download runs from NovaSeq, pull enrichment or xGen UDI plate barcodes, and demultiplex Illumina (`bcl2fastq`) or Element AVITI (`bases2fastq`) runs.
+
+    [:octicons-arrow-right-24: Sequencing](sequencing/index.md)
+
+-   :material-source-branch:{ .lg .middle } **2. Pipelines**
+
+    ---
+
+    Run the unified CPU `checseq_misha_pipeline`, the shared lab BigWig ChEC-seq template, or the Barkai Lab TF Grammar pipeline on WEXAC LSF.
+
+    [:octicons-arrow-right-24: Pipelines](pipelines/index.md)
+
+-   :material-toolbox-outline:{ .lg .middle } **3. Python & Misha Tools**
+
+    ---
+
+    Audit, ingest, and browse Misha DBs (`mishactl`, `mishadb-browser`), discover & scan motifs (`mishamotifs`, `moodspy`, `pystreme`), analyze fragment V-plots (`pyvplot`), and build publication figures.
+
+    [:octicons-arrow-right-24: Tools](tools/index.md)
+
+-   :material-brain:{ .lg .middle } **4. Deep Learning**
+
+    ---
+
+    Train sequence-to-function Cherimoya (`>= 0.3.1`) models from BAMs on `short-gpu` and serve PyTorch CNNs live as `pymisha` virtual tracks with `pymisha_nn`.
+
+    [:octicons-arrow-right-24: Deep Learning](deep_learning/index.md)
+
+</div>
 
 ## WEXAC Environments
 
@@ -26,4 +55,4 @@ All compute runs on WEXAC compute nodes via `bsub` (never on the login node).
 !!! warning "WEXAC basics"
     - Submit all Python, alignment, peak calling, and ML jobs through `bsub` (`short`/`medium`/`long` for CPU, `short-gpu`/`long-gpu` for GPU).
     - GPU nodes run NVIDIA driver ≤ CUDA 12.6 — always use `cu126` PyTorch builds.
-    - Call the env interpreter by full path inside LSF jobs (e.g. `.../envs/seqtfun031/bin/python`) so `module load` doesn't shadow it.
+    - Call the env interpreter by full path inside LSF jobs (e.g. `/path/to/envs/seqtfun031/bin/python`) so `module load` doesn't shadow it.
