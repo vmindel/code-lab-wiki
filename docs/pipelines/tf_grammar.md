@@ -164,16 +164,18 @@ sub_results = run_grammar_pipeline(
 
 ---
 
-### 💻 Method 4: Slurm Batch Job (`sbatch`) on the Cluster
-For large batches of proteins, submit a job script like this:
+### 💻 Method 4: WEXAC LSF Batch Job (`bsub`) on the Cluster
+For large batches of proteins, save a job script (e.g. `run_grammar_batch.sh`) and submit it with `bsub < run_grammar_batch.sh`:
 
 ```bash
 #!/usr/bin/env bash
-#SBATCH --job-name=tf_grammar
-#SBATCH --cpus-per-task=4
-#SBATCH --mem=8G
-#SBATCH --time=01:00:00
-#SBATCH --output=grammar_%j.log
+#BSUB -J tf_grammar
+#BSUB -q short
+#BSUB -R "rusage[mem=8000]"
+#BSUB -M 8000
+#BSUB -R "affinity[thread*4]"
+#BSUB -oo logs/grammar.%J.log
+#BSUB -eo logs/grammar.%J.err
 
 # Run the Grammar Pipeline on a batch of human TFs:
 /home/labs/barkailab/aileenc/TF_Grammar_Pipeline/run_grammar \
@@ -247,14 +249,13 @@ When you run a job, the output folder contains:
 
 ---
 
-## 🔬 Pre-Run Benchmark Results (View Right Now!)
+## 🔬 Pre-Run Benchmark Results (on WEXAC)
 
-You can inspect pre-computed results for 15 human benchmark TFs inside the **[`example_outputs/`](example_outputs/)** directory:
-- 📊 **[Summary Audit CSV](example_outputs/grammar_shift_structured_summary.csv)**
-- 📑 **[All Drawings PDF](example_outputs/grammar_shift_structured_all_drawings.pdf)**
-- 🖼️ **[Sox2 High-Res PNG](example_outputs/01_Sox2_shift_structured.png)**
-- 🧬 **[Engineered Proteins FASTA](example_outputs/grammar_shift_structured_proteins.fasta)**
-- 🧬 **[Codon-Optimized cDNA FASTA](example_outputs/grammar_shift_structured_cDNA_CDS.fasta)**
+You can inspect pre-computed results for 15 human benchmark TFs inside `/home/labs/barkailab/aileenc/TF_Grammar_Pipeline/example_outputs/`:
 
----
+- 📊 **Summary Audit CSV:** `grammar_shift_structured_summary.csv`
+- 📑 **All Drawings PDF:** `grammar_shift_structured_all_drawings.pdf`
+- 🖼️ **Sox2 High-Res PNG:** `01_Sox2_shift_structured.png`
+- 🧬 **Engineered Proteins FASTA:** `grammar_shift_structured_proteins.fasta`
+- 🧬 **Codon-Optimized cDNA FASTA:** `grammar_shift_structured_cDNA_CDS.fasta`
 

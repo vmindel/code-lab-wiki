@@ -79,6 +79,7 @@ nav:
       - pipelines/index.md
       - ChEC-seq Misha Pipeline: pipelines/checseq_misha.md
       - ChEC-seq Pipeline (Shared Lab, BigWig): pipelines/chec_pipeline.md
+      - TF Grammar Pipeline (Barkai Lab): pipelines/tf_grammar.md
   - Tools:
       - tools/index.md
       - Misha DB & Browser:
